@@ -265,6 +265,14 @@
   transition: padding var(--transition);
 }
 
+#contenedor-slide{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
 /* Marco tipo "plano de arquitecto": corchetes en las 4 esquinas */
 .marco-esquina{
   position:absolute;
@@ -846,6 +854,25 @@
   box-shadow: 0 4px 12px rgba(226,97,31,0.25);
 }
 
+/* ---- Pie: nota + enlace a otra slide en paralelo ---- */
+.slide__pie{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap: var(--space-3);
+}
+.slide__pie .slide__footnote{
+  flex:1 1 auto;
+  min-width:0;
+  margin-top:0;
+}
+.slide__pie .enlace-slide{
+  align-self:center;
+  margin-top:0;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+
 /* ==========================================================================
    ANIMACIÓN DE TRANSICIÓN ENTRE SLIDES
    ========================================================================== */
@@ -1004,14 +1031,14 @@
 .slide--dual-foto{
   display:flex;
   flex-direction:column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   max-width:1100px;
 }
 
 .dual-foto__grid{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap: var(--space-4);
+  gap: var(--space-3);
   align-items:start;
 }
 
@@ -1095,13 +1122,14 @@
 .slide--video{
   display:flex;
   flex-direction:column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   max-width:900px;
 }
 
 .slide__video-contenedor{
   position:relative;
-  width:80%;
+  flex:0 0 auto;
+  width:min(100%, calc(52vh * 16 / 9));
   aspect-ratio:16/9;
   border-radius:6px;
   overflow:hidden;
